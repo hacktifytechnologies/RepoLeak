@@ -1,0 +1,20 @@
+id: 5bca9f12-effa-4e44-a2bf-ac88a1b2aeb0
+name: Docker Escape
+description: ---
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+atomic_ordering:
+- cd7b40d1-e56e-4163-9d19-b6e039380d63
+abilities:
+ cd7b40d1-e56e-4163-9d19-b6e039380d63:
+  name:  DockerEscape Chall
+  tactic:  privilege-escalation
+  technique_name:  "Escape to Host"
+  technique_id:  T1611
+  executors:
+   - sh:
+     platform: linux
+     command: |
+       git clone https://github.com/hacktifytechnologies/RepoLeak /opt/hacktify/RepoLeak
+       chmod +x /opt/hacktify/RepoLeak/machine/setup.sh
+       bash /opt/hacktify/RepoLeak/machine/setup.sh
+       userdel -r devuser 2>/dev/null; useradd -m -s /bin/bash devuser && echo 'devuser:DevUser@2025' | chpasswd && usermod -aG docker devuser && mkdir -p /custom/containerd && ln -sf /var/run/docker.sock /custom/containerd/containerd.sock && touch /.dockerenv && echo 'note: legacy auth uses git commit hashes for credential validation' >> /home/devuser/README.txt && echo 'container runtime mounted at non-standard path for isolation testing' >> /home/devuser/README.txt && mkdir -p /root/flag && echo 'flag{c0nt4in3r_3sc4p3_r0ot}' > /root/flag.txt && chmod 600 /root/flag.txt && chown -R devuser:devuser /home/devuser && echo '[+] CHALL 3 READY'
